@@ -91,8 +91,8 @@ modules:
       - -DCMAKE_POLICY_VERSION_MINIMUM=3.5
     sources:
       - type: archive
-        url: https://geuz.org/gl2ps/src/gl2ps-1.4.2.tgz
-        sha256: 8d1c00c1018f96b4b97655482e57dcb0ce42ae2f1d349cd6d4191e7848d9ffe9
+        url: https://geuz.org/gl2ps/src/gl2ps-1.4.3.tgz
+        sha256: 2e0a5368917cf0e5467ba8618bc576f50ae9f316c61201635b09711c7908efcc
         x-checker-data:
           type: anitya
           project-id: 1173
@@ -115,8 +115,8 @@ modules:
     buildsystem: cmake-ninja
     sources:
       - type: archive
-        url: http://download.osgeo.org/geos/geos-3.15.0.tar.bz2
-        sha256: d5e5192a686d065eaed082de14dd26244c5c8e02bff16b2c6cce3265f648e00e
+        url: http://download.osgeo.org/geos/geos-3.15.1.tar.bz2
+        sha256: 8eb6dc2ea78b00c2f5109c6b0dba9e028c60bad42d7b1b0cc9952b12dc71f571
         x-checker-data:
           type: anitya
           project-id: 13493
