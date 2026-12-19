@@ -29,8 +29,8 @@ modules:
       - -DACCEPT_MISSING_SQLITE3_RTREE:BOOL=ON
     sources:
       - type: archive
-        url: https://download.osgeo.org/gdal/3.13.3/gdal-3.13.3.tar.gz
-        sha256: 5e0c388d83da2d686cc00a40272882432cdb54edff43d4af173e532844a0a0ea
+        url: https://download.osgeo.org/gdal/3.13.4/gdal-3.13.4.tar.gz
+        sha256: 5322358853bffd5d62f1123cfffb54197cfef71fb750fc5b5d549ad795f005ca
         x-checker-data:
           type: anitya
           project-id: 881
@@ -43,8 +43,8 @@ modules:
           - -DBUILD_TESTING:BOOL=OFF
         sources:
           - type: archive
-            url: https://github.com/OSGeo/PROJ/releases/download/9.9.0/proj-9.9.0.tar.gz
-            sha256: 791a0610547eeabb17006cfd49cdbd2034f3240f47ed5e88a1031811f4e2bcf3
+            url: https://github.com/OSGeo/PROJ/releases/download/9.9.1/proj-9.9.1.tar.gz
+            sha256: 26b62002f5ab5c8b0ea77172b7dcff32e01a69b080e473f3a3b8bf2de5e23fc6
             x-checker-data:
               type: anitya
               project-id: 9463
@@ -104,8 +104,8 @@ modules:
       - -DCMAKE_BUILD_TYPE=Release
     sources:
       - type: archive
-        url: https://github.com/PedestrianDynamics/jupedsim/archive/refs/tags/v1.4.2.tar.gz
-        sha256: a59c6bbd388cfd572fc8eb3b276f0cf41fdbc5c813b795a5a408b3f5f4950dc3
+        url: https://github.com/PedestrianDynamics/jupedsim/archive/refs/tags/v1.4.3.tar.gz
+        sha256: 6198e46bab269a65e31506ba91211fcbaec8c7bf11463513b660be3290326e74
         x-checker-data:
           type: anitya
           project-id: 386815
@@ -131,8 +131,8 @@ modules:
       - ./b2 install -j${FLATPAK_BUILDER_N_JOBS} variant=release link=shared
     sources:
       - type: archive
-        url: https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-b2-nodocs.tar.xz
-        sha256: ea7b982002cc9dfbe59b0b217b206f470dc75f3de0bb2973d844118934d82411
+        url: https://github.com/boostorg/boost/releases/download/boost-1.93.0/boost-1.93.0-b2-nodocs.tar.xz
+        sha256: 1baff5ff15cf3a36b09711761b2487bab4ad8a32b752419e60ea0c99ee04320f
         x-checker-data:
           type: anitya
           project-id: 6845
@@ -143,7 +143,7 @@ modules:
     buildsystem: cmake-ninja
     build-options:
       env:
-        ARROW_ABSL_URL: /run/build/arrow/cpp/thirdparty/absl-20211102.0.tar.gz
+        ARROW_ABSL_URL: /run/build/arrow/cpp/thirdparty/absl-20250127.0.tar.gz
         ARROW_AWS_C_AUTH_URL: /run/build/arrow/cpp/thirdparty/aws-c-auth-v0.10.1.tar.gz
         ARROW_AWS_C_CAL_URL: /run/build/arrow/cpp/thirdparty/aws-c-cal-v0.9.13.tar.gz
         ARROW_AWS_C_COMMON_URL: /run/build/arrow/cpp/thirdparty/aws-c-common-v0.12.6.tar.gz
@@ -159,34 +159,35 @@ modules:
         ARROW_AWS_LC_URL: /run/build/arrow/cpp/thirdparty/aws-lc-v1.71.0.tar.gz
         ARROW_AWSSDK_URL: /run/build/arrow/cpp/thirdparty/aws-sdk-cpp-1.11.778.tar.gz
         ARROW_AZURE_SDK_URL: /run/build/arrow/cpp/thirdparty/azure-sdk-for-cpp-azure-identity_1.9.0.tar.gz
-        ARROW_BOOST_URL: /run/build/arrow/cpp/thirdparty/boost-1.88.0-cmake.tar.gz
-        ARROW_BROTLI_URL: /run/build/arrow/cpp/thirdparty/brotli-v1.0.9.tar.gz
+        ARROW_BOOST_URL: /run/build/arrow/cpp/thirdparty/boost-1.92.0-cmake.tar.gz
+        ARROW_BROTLI_URL: /run/build/arrow/cpp/thirdparty/brotli-v1.2.1.tar.gz
         ARROW_BZIP2_URL: /run/build/arrow/cpp/thirdparty/bzip2-1.0.8.tar.gz
-        ARROW_CARES_URL: /run/build/arrow/cpp/thirdparty/cares-1.17.2.tar.gz
-        ARROW_CRC32C_URL: /run/build/arrow/cpp/thirdparty/crc32c-1.1.2.tar.gz
+        ARROW_CARES_URL: /run/build/arrow/cpp/thirdparty/cares-1.34.6.tar.gz
         ARROW_GBENCHMARK_URL: /run/build/arrow/cpp/thirdparty/gbenchmark-v1.8.3.tar.gz
         ARROW_GFLAGS_URL: /run/build/arrow/cpp/thirdparty/gflags-v2.2.2.tar.gz
         ARROW_GLOG_URL: /run/build/arrow/cpp/thirdparty/glog-v0.5.0.tar.gz
-        ARROW_GOOGLE_CLOUD_CPP_URL: /run/build/arrow/cpp/thirdparty/google-cloud-cpp-v2.22.0.tar.gz
-        ARROW_GRPC_URL: /run/build/arrow/cpp/thirdparty/grpc-v1.46.3.tar.gz
-        ARROW_GTEST_URL: /run/build/arrow/cpp/thirdparty/gtest-1.17.0.tar.gz
+        ARROW_GOOGLE_CLOUD_CPP_URL: /run/build/arrow/cpp/thirdparty/google-cloud-cpp-v3.2.0.tar.gz
+        ARROW_GRPC_URL: /run/build/arrow/cpp/thirdparty/grpc-v1.76.0.tar.gz
+        ARROW_GTEST_URL: /run/build/arrow/cpp/thirdparty/gtest-1.18.0.tar.gz
         ARROW_JEMALLOC_URL: /run/build/arrow/cpp/thirdparty/jemalloc-5.3.0.tar.bz2
         ARROW_LZ4_URL: /run/build/arrow/cpp/thirdparty/lz4-v1.10.0.tar.gz
-        ARROW_MIMALLOC_URL: /run/build/arrow/cpp/thirdparty/mimalloc-v3.2.7.tar.gz
+        ARROW_MIMALLOC_URL: /run/build/arrow/cpp/thirdparty/mimalloc-v3.4.1.tar.gz
         ARROW_NLOHMANN_JSON_URL: /run/build/arrow/cpp/thirdparty/nlohmann-json-v3.12.0.tar.gz
         ARROW_OPENTELEMETRY_URL: /run/build/arrow/cpp/thirdparty/opentelemetry-cpp-v1.21.0.tar.gz
         ARROW_OPENTELEMETRY_PROTO_URL: /run/build/arrow/cpp/thirdparty/opentelemetry-proto-v1.7.0.tar.gz
         ARROW_ORC_URL: /run/build/arrow/cpp/thirdparty/orc-2.2.1.tar.gz
-        ARROW_PROTOBUF_URL: /run/build/arrow/cpp/thirdparty/protobuf-v21.3.tar.gz
+        ARROW_PROTOBUF_URL: /run/build/arrow/cpp/thirdparty/protobuf-v31.1.tar.gz
         ARROW_RAPIDJSON_URL: /run/build/arrow/cpp/thirdparty/rapidjson-232389d4f1012dddec4ef84861face2d2ba85709.tar.gz
+        ARROW_SIMDJSON_URL: /run/build/arrow/cpp/thirdparty/simdjson-v4.6.4.tar.gz
         ARROW_RE2_URL: /run/build/arrow/cpp/thirdparty/re2-2023-03-01.tar.gz
         ARROW_S2N_TLS_URL: /run/build/arrow/cpp/thirdparty/s2n-v1.7.0.tar.gz
         ARROW_SNAPPY_URL: /run/build/arrow/cpp/thirdparty/snappy-1.2.2.tar.gz
         ARROW_SUBSTRAIT_URL: /run/build/arrow/cpp/thirdparty/substrait-v0.44.0.tar.gz
-        ARROW_THRIFT_URL: /run/build/arrow/cpp/thirdparty/thrift-0.22.0.tar.gz
+        ARROW_THRIFT_URL: /run/build/arrow/cpp/thirdparty/thrift-0.24.0.tar.gz
+        ARROW_URIPARSER_URL: /run/build/arrow/cpp/thirdparty/uriparser-1.0.2.tar.bz2
         ARROW_UTF8PROC_URL: /run/build/arrow/cpp/thirdparty/utf8proc-v2.10.0.tar.gz
         ARROW_WIL_URL: /run/build/arrow/cpp/thirdparty/wil-v1.0.250325.1.tar.gz
-        ARROW_XSIMD_URL: /run/build/arrow/cpp/thirdparty/xsimd-14.0.0.tar.gz
+        ARROW_XSIMD_URL: /run/build/arrow/cpp/thirdparty/xsimd-14.2.0.tar.gz
         ARROW_ZLIB_URL: /run/build/arrow/cpp/thirdparty/zlib-1.3.1.tar.gz
         ARROW_ZSTD_URL: /run/build/arrow/cpp/thirdparty/zstd-1.5.7.tar.gz
     subdir: cpp
@@ -195,18 +196,18 @@ modules:
       - -DBoost_SOURCE=SYSTEM
     sources:
       - type: archive
-        url: https://github.com/apache/arrow/archive/refs/tags/apache-arrow-24.0.0.tar.gz
-        sha256: 94e18d188f26324c4da6bb3a723fec1536ae88b8308bada28d53c0b8d5206b28
+        url: https://github.com/apache/arrow/archive/refs/tags/apache-arrow-26.0.1.tar.gz
+        sha256: 1fee09a4b032cd814ad8ce27365499a42d4fd78ab64870045453b3dd0343e64a
         x-checker-data:
           type: anitya
           project-id: 20697
           url-template: https://github.com/apache/arrow/archive/refs/tags/apache-arrow-$version.tar.gz
           stable-only: true
       - type: file
-        url: https://github.com/abseil/abseil-cpp/archive/20211102.0.tar.gz
-        sha256: dcf71b9cba8dc0ca9940c4b316a0c796be8fab42b070bb6b7cab62b48f0e66c4
+        url: https://github.com/abseil/abseil-cpp/archive/20250127.0.tar.gz
+        sha256: 16242f394245627e508ec6bb296b433c90f8d914f73b9c026fddb905e27276e8
         dest: cpp/thirdparty
-        dest-filename: absl-20211102.0.tar.gz
+        dest-filename: absl-20250127.0.tar.gz
       - type: file
         url: https://github.com/awslabs/aws-c-auth/archive/v0.10.1.tar.gz
         sha256: 85d737f0f735256f1931e85e4cadbe228d88698f7b59a9b390b49ef5d0778a43
@@ -283,30 +284,25 @@ modules:
         dest: cpp/thirdparty
         dest-filename: azure-sdk-for-cpp-azure-identity_1.9.0.tar.gz
       - type: file
-        url: https://github.com/boostorg/boost/releases/download/boost-1.88.0/boost-1.88.0-cmake.tar.gz
-        sha256: dcea50f40ba1ecfc448fdf886c0165cf3e525fef2c9e3e080b9804e8117b9694
+        url: https://github.com/boostorg/boost/releases/download/boost-1.92.0/boost-1.92.0-cmake.tar.gz
+        sha256: f51707c27359a0df0cac1beada86de31bb5eed5e8285592dadec384df99c2984
         dest: cpp/thirdparty
-        dest-filename: boost-1.88.0-cmake.tar.gz
+        dest-filename: boost-1.92.0-cmake.tar.gz
       - type: file
-        url: https://github.com/google/brotli/archive/v1.0.9.tar.gz
-        sha256: f9e8d81d0405ba66d181529af42a3354f838c939095ff99930da6aa9cdf6fe46
+        url: https://github.com/google/brotli/archive/v1.2.1.tar.gz
+        sha256: 98d35d11a78dc453aebb7d10c3748f3f73ff78c8267c0dc697b8631f67bf7e8f
         dest: cpp/thirdparty
-        dest-filename: brotli-v1.0.9.tar.gz
+        dest-filename: brotli-v1.2.1.tar.gz
       - type: file
         url: https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz
         sha256: ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269
         dest: cpp/thirdparty
         dest-filename: bzip2-1.0.8.tar.gz
       - type: file
-        url: https://github.com/c-ares/c-ares/releases/download/cares-1_17_2/c-ares-1.17.2.tar.gz
-        sha256: 4803c844ce20ce510ef0eb83f8ea41fa24ecaae9d280c468c582d2bb25b3913d
+        url: https://github.com/c-ares/c-ares/releases/download/v1.34.6/c-ares-1.34.6.tar.gz
+        sha256: 912dd7cc3b3e8a79c52fd7fb9c0f4ecf0aaa73e45efda880266a2d6e26b84ef5
         dest: cpp/thirdparty
-        dest-filename: cares-1.17.2.tar.gz
-      - type: file
-        url: https://github.com/google/crc32c/archive/refs/tags/1.1.2.tar.gz
-        sha256: ac07840513072b7fcebda6e821068aa04889018f24e10e46181068fb214d7e56
-        dest: cpp/thirdparty
-        dest-filename: crc32c-1.1.2.tar.gz
+        dest-filename: cares-1.34.6.tar.gz
       - type: file
         url: https://github.com/google/benchmark/archive/v1.8.3.tar.gz
         sha256: 6bc180a57d23d4d9515519f92b0c83d61b05b5bab188961f36ac7b06b0d9e9ce
@@ -323,20 +319,20 @@ modules:
         dest: cpp/thirdparty
         dest-filename: glog-v0.5.0.tar.gz
       - type: file
-        url: https://github.com/googleapis/google-cloud-cpp/archive/v2.22.0.tar.gz
-        sha256: 0c68782e57959c82e0c81def805c01460a042c1aae0c2feee905acaa2a2dc9bf
+        url: https://github.com/googleapis/google-cloud-cpp/archive/v3.2.0.tar.gz
+        sha256: 79ed6303d5b0c46f627bf8b38b5bd6b007c85e76c88722eb570a495bc2b579a0
         dest: cpp/thirdparty
-        dest-filename: google-cloud-cpp-v2.22.0.tar.gz
+        dest-filename: google-cloud-cpp-v3.2.0.tar.gz
       - type: file
-        url: https://github.com/grpc/grpc/archive/v1.46.3.tar.gz
-        sha256: d6cbf22cb5007af71b61c6be316a79397469c58c82a942552a62e708bce60964
+        url: https://github.com/grpc/grpc/archive/v1.76.0.tar.gz
+        sha256: 0af37b800953130b47c075b56683ee60bdc3eda3c37fc6004193f5b569758204
         dest: cpp/thirdparty
-        dest-filename: grpc-v1.46.3.tar.gz
+        dest-filename: grpc-v1.76.0.tar.gz
       - type: file
-        url: https://github.com/google/googletest/releases/download/v1.17.0/googletest-1.17.0.tar.gz
-        sha256: 65fab701d9829d38cb77c14acdc431d2108bfdbf8979e40eb8ae567edf10b27c
+        url: https://github.com/google/googletest/releases/download/v1.18.0/googletest-1.18.0.tar.gz
+        sha256: 6e3191c1455468b3fc35a417fb565c1c5071aee1b7e7f85e30cf48a98d37d8b5
         dest: cpp/thirdparty
-        dest-filename: gtest-1.17.0.tar.gz
+        dest-filename: gtest-1.18.0.tar.gz
       - type: file
         url: https://github.com/jemalloc/jemalloc/releases/download/5.3.0/jemalloc-5.3.0.tar.bz2
         sha256: 2db82d1e7119df3e71b7640219b6dfe84789bc0537983c3b7ac4f7189aecfeaa
@@ -348,10 +344,10 @@ modules:
         dest: cpp/thirdparty
         dest-filename: lz4-v1.10.0.tar.gz
       - type: file
-        url: https://github.com/microsoft/mimalloc/archive/v3.2.7.tar.gz
-        sha256: 33621bea902711639b8f83128e64685ffc8224a65443625530747603a2d8726d
+        url: https://github.com/microsoft/mimalloc/archive/v3.4.1.tar.gz
+        sha256: 37107a52c16baa80c5f74861dddda7b27bb9949e41a6637691867a94c88ca446
         dest: cpp/thirdparty
-        dest-filename: mimalloc-v3.2.7.tar.gz
+        dest-filename: mimalloc-v3.4.1.tar.gz
       - type: file
         url: https://github.com/nlohmann/json/archive/refs/tags/v3.12.0.tar.gz
         sha256: 4b92eb0c06d10683f7447ce9406cb97cd4b453be18d7279320f7b2f025c10187
@@ -373,15 +369,20 @@ modules:
         dest: cpp/thirdparty
         dest-filename: orc-2.2.1.tar.gz
       - type: file
-        url: https://github.com/google/protobuf/releases/download/v21.3/protobuf-all-21.3.tar.gz
-        sha256: 2f723218f6cb709ae4cdc4fb5ed56a5951fc5d466f0128ce4c946b8c78c8c49f
+        url: https://github.com/google/protobuf/releases/download/v31.1/protobuf-31.1.tar.gz
+        sha256: 12bfd76d27b9ac3d65c00966901609e020481b9474ef75c7ff4601ac06fa0b82
         dest: cpp/thirdparty
-        dest-filename: protobuf-v21.3.tar.gz
+        dest-filename: protobuf-v31.1.tar.gz
       - type: file
         url: https://github.com/miloyip/rapidjson/archive/232389d4f1012dddec4ef84861face2d2ba85709.tar.gz
         sha256: b9290a9a6d444c8e049bd589ab804e0ccf2b05dc5984a19ed5ae75d090064806
         dest: cpp/thirdparty
         dest-filename: rapidjson-232389d4f1012dddec4ef84861face2d2ba85709.tar.gz
+      - type: file
+        url: https://github.com/simdjson/simdjson/archive/refs/tags/v4.6.4.tar.gz
+        sha256: b091107844fe928158c5c2265c20360fff312889ddf7ebc4528a0f0f8f2ff9cd
+        dest: cpp/thirdparty
+        dest-filename: simdjson-v4.6.4.tar.gz
       - type: file
         url: https://github.com/google/re2/archive/2023-03-01.tar.gz
         sha256: 7a9a4824958586980926a300b4717202485c4b4115ac031822e29aa4ef207e48
@@ -403,10 +404,15 @@ modules:
         dest: cpp/thirdparty
         dest-filename: substrait-v0.44.0.tar.gz
       - type: file
-        url: https://www.apache.org/dyn/closer.lua/thrift/0.22.0/thrift-0.22.0.tar.gz?action=download
-        sha256: 794a0e455787960d9f27ab92c38e34da27e8deeda7a5db0e59dc64a00df8a1e5
+        url: https://www.apache.org/dyn/closer.lua/thrift/0.24.0/thrift-0.24.0.tar.gz?action=download
+        sha256: e0fa5839a4c5c1d631b0931cf2c554ebbfa4e2fee3a9fb3ffd4f82ce4396c6e4
         dest: cpp/thirdparty
-        dest-filename: thrift-0.22.0.tar.gz
+        dest-filename: thrift-0.24.0.tar.gz
+      - type: file
+        url: https://github.com/uriparser/uriparser/releases/download/uriparser-1.0.2/uriparser-1.0.2.tar.bz2
+        sha256: dd2e4843f43de6f5aedf430e530f1e2d159eba8ca4d64c2787af1c20f707a9e4
+        dest: cpp/thirdparty
+        dest-filename: uriparser-1.0.2.tar.bz2
       - type: file
         url: https://github.com/JuliaStrings/utf8proc/archive/v2.10.0.tar.gz
         sha256: 6f4f1b639daa6dca9f80bc5db1233e9cbaa31a67790887106160b33ef743f136
@@ -418,10 +424,10 @@ modules:
         dest: cpp/thirdparty
         dest-filename: wil-v1.0.250325.1.tar.gz
       - type: file
-        url: https://github.com/xtensor-stack/xsimd/archive/14.0.0.tar.gz
-        sha256: 17de0236954955c10c09d6938d4c5f3a3b92d31be5dadd1d5d09fc1b15490dce
+        url: https://github.com/xtensor-stack/xsimd/archive/14.2.0.tar.gz
+        sha256: 21e841ab684b05331e81e7f782431753a029ef7b7d9d6d3ddab837e7782a40ee
         dest: cpp/thirdparty
-        dest-filename: xsimd-14.0.0.tar.gz
+        dest-filename: xsimd-14.2.0.tar.gz
       - type: file
         url: https://zlib.net/fossils/zlib-1.3.1.tar.gz
         sha256: 9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23
@@ -563,8 +569,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/grpc/grpc.git
-        tag: v1.86.0
-        commit: a7de7690dfd1a3d94cf77d36399b18f35cf94052
+        tag: v1.86.1
+        commit: a06dd0e97b42bebc077fb49c369bffe8308c578e
         x-checker-data:
           type: git
           tag-pattern: ^v([\d.]+)$
@@ -599,8 +605,8 @@ modules:
       - install -Dm0644 -t ${FLATPAK_DEST}/share/metainfo/                   build_config/package/${FLATPAK_ID}.metainfo.xml
     sources:
       - type: archive
-        url: https://github.com/eclipse/sumo/archive/refs/tags/v1_29_0.tar.gz
-        sha256: 5833190a33e6ab676a73518ddba081000a378eeea9e52cdce36380d44afb6d9f
+        url: https://github.com/eclipse/sumo/archive/refs/tags/v1_29_0_1.tar.gz
+        sha256: e79356efd4e8bddceb8a86a9e2b8ae0e2b854dfda981a62a1470ea8224f45217
         x-checker-data:
           type: anitya
           project-id: 241872
