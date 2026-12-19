@@ -108,78 +108,42 @@ def build_dependency_data(variables, dependencies):
 
 
 def update_manifest(manifest_lines, dependency_data):
-    updated = []
-    in_arrow_module = False
-    env_index = 0
-    file_index = 0
-    file_block_active = False
+    if not dependency_data:
+        raise SystemExit("no Arrow dependencies found in versions.txt")
 
-    for line in manifest_lines:
-        if line.startswith("  - name: "):
-            next_is_arrow = line.strip() == f"- name: {ARROW_MODULE_NAME}"
-            if in_arrow_module and not next_is_arrow:
-                if env_index != len(dependency_data) or file_index != len(dependency_data):
-                    raise SystemExit("not all Arrow dependencies were updated from versions.txt")
-            in_arrow_module = next_is_arrow
-            if in_arrow_module:
-                env_index = 0
-                file_index = 0
-                file_block_active = False
-            updated.append(line)
-            continue
+    manifest = "".join(manifest_lines)
+    start = manifest.index(f"  - name: {ARROW_MODULE_NAME}\n")
+    end = manifest.find("\n  - ", start)
+    if end == -1:
+        end = len(manifest)
+    else:
+        end += 1
+    module = manifest[start:end]
 
-        if not in_arrow_module:
-            updated.append(line)
-            continue
+    env = "".join(
+        f"        {dep['url_var']}: /run/build/arrow/cpp/thirdparty/{dep['tarball']}\n"
+        for dep in dependency_data
+    )
+    sources = "".join(
+        f"      - type: file\n"
+        f"        url: {dep['url']}\n"
+        f"        sha256: {dep['sha256']}\n"
+        f"        dest: cpp/thirdparty\n"
+        f"        dest-filename: {dep['tarball']}\n"
+        for dep in dependency_data
+    )
 
-        if env_index == len(dependency_data) and file_index == len(dependency_data):
-            continue
-
-        if line == "      - type: file\n":
-            if file_index >= len(dependency_data):
-                raise SystemExit("found more Arrow file sources in the manifest than in versions.txt")
-            updated.append(line)
-            file_block_active = True
-            continue
-
-        if file_block_active:
-            current = dependency_data[file_index]
-            if re.match(r"^\s{8}url:\s+", line):
-                updated.append(f"        url: {current['url']}\n")
-                continue
-            if re.match(r"^\s{8}sha256:\s+", line):
-                updated.append(f"        sha256: {current['sha256']}\n")
-                continue
-            if re.match(r"^\s{8}dest-filename:\s+", line):
-                updated.append(f"        dest-filename: {current['tarball']}\n")
-                file_index += 1
-                file_block_active = False
-                continue
-
-        match = re.match(r"^\s{8}(ARROW_[A-Z0-9_]+_URL):\s+", line)
-        if match:
-            if env_index >= len(dependency_data):
-                raise SystemExit("found more Arrow env vars in the manifest than in versions.txt")
-            current = dependency_data[env_index]
-            if current["url_var"] != match.group(1):
-                raise SystemExit(
-                    f"Arrow dependency order mismatch: manifest has {match.group(1)} "
-                    f"but versions.txt has {current['url_var']}"
-                )
-            updated.append(
-                f"        {current['url_var']}: /run/build/arrow/cpp/thirdparty/{current['tarball']}\n"
-            )
-            env_index += 1
-            continue
-
-        updated.append(line)
-
-    if in_arrow_module and (
-        env_index != len(dependency_data) or file_index != len(dependency_data)
+    # Arrow can add, remove or reorder dependencies between releases.
+    for pattern, replacement in (
+        (r"(?:^        ARROW_[A-Z0-9_]+_URL: .+\n)+", env),
+        (r"(?:^      - type: file\n        url: .+\n        sha256: .+\n"
+         r"        dest: cpp/thirdparty\n        dest-filename: .+\n)+", sources),
     ):
-        raise SystemExit("not all Arrow dependencies were updated from versions.txt")
+        module, count = re.subn(pattern, replacement, module, flags=re.MULTILINE)
+        if count != 1:
+            raise SystemExit("expected one contiguous Arrow dependency block")
 
-    return updated
+    return (manifest[:start] + module + manifest[end:]).splitlines(keepends=True)
 
 
 def main():
